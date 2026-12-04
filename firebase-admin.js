@@ -3,10 +3,29 @@ import { onAuthStateChanged,signOut } from 'https://www.gstatic.com/firebasejs/1
 import { doc,getDoc,runTransaction,setDoc } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 const adapter=window.tycoonCloudAdapter;
 const stateRef=doc(db,'rooms','main_state'),boardRef=doc(db,'rooms','main_board'),screenRef=doc(db,'rooms','main_screen');
-let expectedRevision=0,dirty=false,saving=false,timer=null,blocked=false;
+let expectedRevision=0,dirty=false,saving=false,timer=null,blocked=false,screenLast='',screenQueued=false,screenBusy=false;
 const validTabs=new Set(['import','assign','board','originBoard','summary','input','guide']);
-async function publishScreen(tab){if(blocked||!validTabs.has(tab))return;try{await setDoc(screenRef,{tab,updatedAt:new Date().toISOString()});}catch(e){adapter.status('화면 전환 동기화 실패: '+e.message,'#c22')}}
-window.addEventListener('tycoon-screen-change',e=>publishScreen(e.detail?.tab));
+// Screen sync is independent of student-data writes. Explicitly verify the current tab,
+// retry missed navigation, and show a visible delivery status.
+async function publishScreen(tab, force=false){
+ if(blocked||!validTabs.has(tab))return;
+ if(screenBusy){screenQueued=true;return;}
+ if(!force && screenLast===tab)return;
+ screenBusy=true;
+ try{
+   await setDoc(screenRef,{tab,updatedAt:new Date().toISOString()});
+   screenLast=tab;
+   screenMessage('✓ 화면 전송: '+tab,'#17743b');
+ }catch(e){screenMessage('⚠ 화면 전송 실패: '+e.message,'#c22');}
+ finally {screenBusy=false; if(screenQueued){screenQueued=false;const latest=adapter.screen();if(latest!==screenLast)publishScreen(latest,true)}}
+}
+function screenMessage(msg,color){
+ const el=document.getElementById('onlineScreenSync');
+ if(el){el.textContent=msg;el.style.color=color||'#1964a9'}
+}
+window.addEventListener('tycoon-screen-change',e=>publishScreen(e.detail?.tab,true));
+// Fallback for in-app navigation that bypasses the tab click handler.
+setInterval(()=>{if(!blocked && adapter.screen()!==screenLast)publishScreen(adapter.screen(),true)},2500);
 window.tycoonCloudPending=false;
 function errorStop(e){blocked=true;adapter.block();adapter.status('⚠ 저장 중단: '+e.message,'#c22');adapter.lock('⚠ 온라인 저장이 중단됐습니다.\n'+e.message+'\nJSON 백업 후 페이지를 새로고침하세요.');}
 function safeBoard(state){return {config:{targetCount:Number(state?.config?.targetCount)||7},students:(state?.students||[]).map(s=>({name:String(s.name||''),sex:String(s.sex||''),grade:Number(s.grade)||0,number:Number(s.number)||0,newClass:String(s.newClass||''),transfer:Boolean(s.transfer)}))};}
@@ -22,5 +41,5 @@ window.addEventListener('tycoon-local-change',()=>{if(blocked)return;dirty=true;
 window.addEventListener('tycoon-logout',async()=>{if(window.tycoonCloudPending){alert('저장이 끝나지 않았습니다. 상태 표시를 확인하세요.');return}await signOut(auth);location.replace('./index.html')});
 onAuthStateChanged(auth,async u=>{if(!u){location.replace('./index.html');return}try{const roleDoc=await getDoc(doc(db,'roles',u.uid));if(!roleDoc.exists()||roleDoc.data().role!=='admin')throw Error('관리자 계정이 아닙니다.');
 const latest=await getDoc(stateRef);if(latest.exists()){expectedRevision=Number(latest.data().revision)||0;adapter.apply(latest.data().data)}
-adapter.ready();await publishScreen(adapter.screen());adapter.status('✓ Firebase 연결 · #'+expectedRevision,'#17743b');}
+adapter.ready();await publishScreen(adapter.screen(),true);adapter.status('✓ Firebase 연결 · #'+expectedRevision,'#17743b');}
 catch(e){adapter.status('접속 실패: '+e.message,'#c22');adapter.lock('관리자 인증 또는 연결 실패: '+e.message)}});

@@ -2830,7 +2830,7 @@ window.tycoonCloudAdapter={
 function startTwinOnline(){
  onlineLock('🔐 읽기 전용 쌍둥이 화면 연결 중…');
  const badge=document.createElement('div');badge.id='twinViewerBar';badge.style.cssText='position:fixed;bottom:12px;left:12px;z-index:2147483600;background:#eaf6ff;border:2px solid #79a6d5;border-radius:12px;padding:9px 12px;box-shadow:0 3px 16px #20416d44;font:700 12px system-ui;display:flex;gap:12px;align-items:center';
- badge.innerHTML='<span>🔒 학년부장 화면 실시간 관전 · 조작 금지</span><span id="onlineBridgeStatus">연결 중…</span><button id="twinLogout" type="button">로그아웃</button>';
+ badge.innerHTML='<span>🔒 학년부장 화면 실시간 관전 · 조작 금지</span><span id="onlineBridgeStatus">연결 중…</span><span id="viewerScreenSync">화면 수신 대기…</span><button id="twinLogout" type="button">로그아웃</button>';
  document.body.appendChild(badge);
  document.addEventListener('click',e=>{if(e.target?.closest?.('#twinLogout')){e.preventDefault();e.stopImmediatePropagation();window.dispatchEvent(new Event('tycoon-logout'));return} e.preventDefault();e.stopImmediatePropagation()},true);
  for(const kind of ['change','input','submit','dblclick','dragstart','drop','contextmenu'])document.addEventListener(kind,e=>{if(e.isTrusted){e.preventDefault();e.stopImmediatePropagation()}},true);

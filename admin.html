@@ -2828,7 +2828,7 @@ window.tycoonCloudAdapter={
 function startOnline(){
  onlineLock('🔐 관리자 로그인 및 Firebase 연결 확인 중…');
  const badge=document.createElement('div');badge.style.cssText='position:fixed;bottom:12px;left:12px;z-index:2147483600;background:#fff;border:2px solid #b7d7f3;border-radius:14px;padding:9px 12px;box-shadow:0 4px 20px #20416d33;font:600 12px system-ui;display:flex;gap:12px;align-items:center;flex-wrap:wrap';
- badge.innerHTML='<span id="onlineBridgeStatus">연결 확인 중…</span><button type="button" id="onlinePublish" style="font:inherit;cursor:pointer">지금 화면 게시</button><a href="viewer.html" target="_blank" rel="noopener" style="color:#1763b4">열람 화면 ↗</a><button type="button" id="onlineLogout" style="font:inherit">로그아웃</button>';
+ badge.innerHTML='<span id="onlineBridgeStatus">연결 확인 중…</span><span id="onlineScreenSync">화면 전송 준비 중…</span><button type="button" id="onlinePublish" style="font:inherit;cursor:pointer">지금 화면 게시</button><a href="viewer.html" target="_blank" rel="noopener" style="color:#1763b4">열람 화면 ↗</a><button type="button" id="onlineLogout" style="font:inherit">로그아웃</button>';
  document.body.appendChild(badge);
  document.getElementById('onlinePublish').onclick=()=>{if(onlineReady)queueOnlineSave()};
  document.getElementById('onlineLogout').onclick=()=>window.dispatchEvent(new Event('tycoon-logout'));

@@ -1288,7 +1288,19 @@ body.twin-viewer.board-focus .board-stats .balance-table th:first-child{min-widt
 @media(max-width:900px){body.twin-viewer.board-focus .board-stats{font-size:9px!important}body.twin-viewer.board-focus .board-topbar{font-size:10px!important}}
 #twinViewerBar{max-width:calc(100vw - 20px)!important;box-sizing:border-box;flex-wrap:wrap!important;bottom:3px!important;left:5px!important;padding:5px 8px!important;gap:5px!important;font-size:10px!important}
 </style>
-</head><body data-twin-viewer="true"><header><h1 id="pageMainTitle">🕹️ 반편성 타이쿤 : 우당탕탕 진급 대작전!</h1><p id="pageSubTitle">학년 및 학급 수 선택 · 남녀별 석차순 순환 배정</p><span class="creator-credit" aria-label="제작자">🎮 Created by 소문자쌤</span></header><main><div class="toolbar"><div class="inline"><span id="saved" class="status">준비됨</span><span id="count" class="hint"></span></div><div class="inline"><button id="backup">💾 자료 백업(JSON)</button><button id="restore">📂 백업 불러오기</button><input id="restoreFile" class="hidden" type="file" accept=".json,application/json"><button id="finalExcel" class="primary" type="button">📊 최종 학급편성표 엑셀</button><details class="secondary-download noprint"><summary>⋯ 더보기</summary><div class="secondary-download-content"><button id="csvExport" type="button">📋 전체 자료 CSV 내보내기</button><span class="hint">표준 엑셀 파일이 아닌 CSV가 필요할 때 사용</span><hr class="menu-sep"><button id="clear" class="danger" type="button">🗑️ 전체 초기화</button><span class="hint">모든 학생 자료와 배정을 지웁니다. 먼저 백업하세요.</span></div></details></div></div><nav class="tabs"><button class="tab active" data-tab="import">① ⚙️ 설정 · 자료 취합</button><button class="tab" data-tab="assign">② 🧩 자동 배정</button><button class="tab" data-tab="board">③ 🏫 전체 학급 배치판</button><button class="tab" data-tab="originBoard">④ 🏫 원반 배치판</button><button class="tab" data-tab="summary">⑤ 📊 최종 확인 집계</button><button class="tab" data-tab="input">📝 직접 입력·수정</button><button class="tab" data-tab="guide">💡 사용 안내</button></nav><div id="view"></div></main><div id="modalRoot"></div><script>
+<style id="twin-viewer-tablet-ratio">
+#twinFitControl[hidden],#twinFitManualGroup[hidden]{display:none!important}
+#twinFitControl{position:fixed;right:7px;top:7px;z-index:2147483601;display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#f3f8ff;border:1px solid #8cb6e4;border-radius:10px;box-shadow:0 2px 13px #173b6433;padding:5px 8px;color:#123653;font:600 11px system-ui;max-width:calc(100vw - 14px);box-sizing:border-box}
+#twinFitControl select{max-width:180px;border:1px solid #aac6e6;border-radius:7px;padding:5px 4px;background:white;font:inherit;color:inherit}
+#twinFitControl input[type=range]{width:90px;vertical-align:middle;accent-color:#2677c3}
+#twinFitControl output{white-space:nowrap;min-width:64px;text-align:right;font-variant-numeric:tabular-nums}
+body.twin-viewer.board-focus .board-scroll .board-cols{transform:none!important;transform-origin:top left!important}
+@media(max-width:800px){#twinFitControl{font-size:10px;gap:4px;padding:4px}#twinFitControl select{max-width:135px}#twinFitControl input[type=range]{width:60px}.twin-fit-title{display:none}}
+</style><style id="twin-viewer-nine-scroll">
+body.twin-viewer.board-focus .board-scroll{overflow-x:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:thin}
+body.twin-viewer.board-focus .board-scroll::-webkit-scrollbar{height:9px}
+body.twin-viewer.board-focus .board-scroll::-webkit-scrollbar-thumb{background:#8aabc8;border-radius:9px}
+</style></head><body data-twin-viewer="true"><header><h1 id="pageMainTitle">🕹️ 반편성 타이쿤 : 우당탕탕 진급 대작전!</h1><p id="pageSubTitle">학년 및 학급 수 선택 · 남녀별 석차순 순환 배정</p><span class="creator-credit" aria-label="제작자">🎮 Created by 소문자쌤</span></header><main><div class="toolbar"><div class="inline"><span id="saved" class="status">준비됨</span><span id="count" class="hint"></span></div><div class="inline"><button id="backup">💾 자료 백업(JSON)</button><button id="restore">📂 백업 불러오기</button><input id="restoreFile" class="hidden" type="file" accept=".json,application/json"><button id="finalExcel" class="primary" type="button">📊 최종 학급편성표 엑셀</button><details class="secondary-download noprint"><summary>⋯ 더보기</summary><div class="secondary-download-content"><button id="csvExport" type="button">📋 전체 자료 CSV 내보내기</button><span class="hint">표준 엑셀 파일이 아닌 CSV가 필요할 때 사용</span><hr class="menu-sep"><button id="clear" class="danger" type="button">🗑️ 전체 초기화</button><span class="hint">모든 학생 자료와 배정을 지웁니다. 먼저 백업하세요.</span></div></details></div></div><nav class="tabs"><button class="tab active" data-tab="import">① ⚙️ 설정 · 자료 취합</button><button class="tab" data-tab="assign">② 🧩 자동 배정</button><button class="tab" data-tab="board">③ 🏫 전체 학급 배치판</button><button class="tab" data-tab="originBoard">④ 🏫 원반 배치판</button><button class="tab" data-tab="summary">⑤ 📊 최종 확인 집계</button><button class="tab" data-tab="input">📝 직접 입력·수정</button><button class="tab" data-tab="guide">💡 사용 안내</button></nav><div id="view"></div></main><div id="modalRoot"></div><script>
 'use strict';
 const KEY='class_assignment_2026_v1';
 const ALL_CLASSES=['가','나','다','라','마','바','사','아','자','차','카','타','파','하','갸','냐','댜','랴','먀','뱌'];
@@ -2851,16 +2863,17 @@ function startTwinOnline(){
  document.body.appendChild(badge);
  // Restrict the browser UI on viewer devices. The server's Firestore rules independently
  // reject all writes from viewer accounts; local controls must not be usable either.
- const block=e=>{if(e.target?.closest?.('#twinLogout'))return; e.preventDefault();e.stopImmediatePropagation();};
+ const block=e=>{if(e.target?.closest?.('#twinLogout,#twinFitControl'))return; e.preventDefault();e.stopImmediatePropagation();};
  for(const kind of ['click','dblclick','dragstart','drop','change','input','submit','contextmenu']){
    document.addEventListener(kind,e=>{if(e.isTrusted)block(e)},true);
  }
  // V165's custom student drag starts on pointerdown, not native dragstart.
  document.addEventListener('pointerdown',e=>{
-   if(e.target?.closest?.('#twinLogout'))return;
+   if(e.target?.closest?.('#twinLogout,#twinFitControl'))return;
    if(e.target?.closest?.('button,select,input,textarea,[contenteditable],a,[data-drag-student],.student-tile,[draggable="true"]'))block(e);
  },true);
  document.addEventListener('keydown',e=>{
+   if(e.target?.closest?.('#twinFitControl'))return;
    if(e.target?.matches?.('input,textarea,select,[contenteditable]') ||
       (e.ctrlKey||e.metaKey)&&['s','o','v','x','z','y'].includes(e.key.toLowerCase()))block(e);
  },true);
@@ -2880,18 +2893,77 @@ function startTwinOnline(){
  const schedule=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(harden)}};
  new MutationObserver(schedule).observe(document.getElementById('view')||document.body,{childList:true,subtree:true});
  window.addEventListener('resize',schedule);
+ window.visualViewport?.addEventListener('resize',schedule);
+ window.addEventListener('orientationchange',schedule);
+ // Viewer-only display settings: do not write to Firebase or change administrator's board.
+ let boardFitMode='width';
+ let boardManualRatio=75;
+ const fitPanel=document.createElement('div');
+ fitPanel.id='twinFitControl';
+ fitPanel.setAttribute('role','group');
+ fitPanel.setAttribute('aria-label','태블릿 배치판 화면 비율');
+ fitPanel.innerHTML=`<span class="twin-fit-title">📐 배치판 화면 비율</span>
+ <select id="twinFitMode" aria-label="화면 맞춤 방식">
+ <option value="width">가로 8반 · 세로 자동 맞춤</option>
+ <option value="all">전체 화면에 맞추기</option>
+ <option value="manual">직접 비율 조절</option>
+ </select>
+ <label id="twinFitManualGroup" hidden><input id="twinFitRange" type="range" min="40" max="130" step="5" value="75" aria-label="배치판 확대 비율"></label>
+ <output id="twinFitPercent" aria-live="polite">자동</output>`;
+ document.body.appendChild(fitPanel);
+ const fitMode=fitPanel.querySelector('#twinFitMode');
+ const fitRange=fitPanel.querySelector('#twinFitRange');
+ const fitManual=fitPanel.querySelector('#twinFitManualGroup');
+ fitMode.addEventListener('change',()=>{boardFitMode=fitMode.value;fitManual.hidden=boardFitMode!=='manual';fitTwinBoard()});
+ fitRange.addEventListener('input',()=>{boardManualRatio=Number(fitRange.value)||75;fitTwinBoard()});
  function fitTwinBoard(){
-   if(!document.body.classList.contains('board-focus'))return;
-   const scroll=document.querySelector('.board-scroll'),cols=scroll?.querySelector('.board-cols');
+   const boardActive=document.body.classList.contains('board-focus');
+   fitPanel.hidden=!boardActive;
+   if(!boardActive)return;
+   const scroll=document.getElementById('boardScroll')||document.querySelector('.board-scroll');
+   const cols=scroll?.querySelector('.board-cols');
    if(!scroll||!cols)return;
-   // Scale the original seven-column board as a unit instead of clipping columns.
-   const base=1060;
-   const available=Math.max(320,scroll.clientWidth-6);
-   const scale=Math.min(1,available/base);
-   cols.style.setProperty('zoom',String(scale));
-   cols.style.setProperty('width',base+'px','important');
-   cols.style.setProperty('min-width',base+'px','important');
-   cols.style.setProperty('grid-template-columns','repeat(var(--class-count,7),minmax(0,1fr))','important');
+   const n=Math.max(1,cols.querySelectorAll(':scope > .board-col').length || Number(getComputedStyle(cols).getPropertyValue('--class-count')) || 8);
+   const visibleCount=Math.min(n,8);
+   const gap=5, pad=10, unitWidth=192;
+   const availableWidth=Math.max(180,scroll.clientWidth-12);
+   const availableHeight=Math.max(100,scroll.clientHeight-12);
+   const baseWidth=visibleCount*unitWidth+Math.max(0,visibleCount-1)*gap+pad;
+   // Reset the previous zoom before measuring unscaled column height.
+   cols.style.setProperty('zoom','1');
+   cols.style.setProperty('grid-template-columns',`repeat(${n},minmax(0,1fr))`,'important');
+   cols.style.setProperty('width',`${n*unitWidth+Math.max(0,n-1)*gap+pad}px`,'important');
+   cols.style.setProperty('min-width',`${n*unitWidth+Math.max(0,n-1)*gap+pad}px`,'important');
+   // Measure the tallest class, including the summary and its student cards.
+   const naturalHeight=Math.max(1,cols.scrollHeight,...Array.from(cols.children).map(c=>c.scrollHeight||0));
+   const widthRatio=availableWidth/baseWidth;
+   const heightRatio=availableHeight/(naturalHeight+5);
+   // Width mode is also vertically fitted. Manual mode intentionally permits scrolling.
+   let ratio=boardFitMode==='manual' ? boardManualRatio/100 : Math.min(widthRatio,heightRatio);
+   ratio=Math.max(.12,Math.min(1.5,ratio));
+   // For 9+ classes reserve exactly eight columns per visible page even if
+   // height, not width, determines the zoom. This leaves horizontal scrolling.
+   // For <=8 classes, fill the available width rather than leaving a blank strip.
+   let pageWidth=availableWidth/ratio;
+   let wholeWidth=(pageWidth-pad)*n/visibleCount+pad;
+   cols.style.setProperty('width',`${wholeWidth}px`,'important');
+   cols.style.setProperty('min-width',`${wholeWidth}px`,'important');
+   // A second height check accounts for any wrapping after columns expand.
+   const revisedHeight=Math.max(1,cols.scrollHeight,...Array.from(cols.children).map(c=>c.scrollHeight||0));
+   if(boardFitMode!=='manual' && revisedHeight*ratio>availableHeight){
+     ratio=Math.max(.12,Math.min(ratio,availableHeight/(revisedHeight+5)));
+     pageWidth=availableWidth/ratio;
+     wholeWidth=(pageWidth-pad)*n/visibleCount+pad;
+     cols.style.setProperty('width',`${wholeWidth}px`,'important');
+     cols.style.setProperty('min-width',`${wholeWidth}px`,'important');
+   }
+   scroll.style.setProperty('overflow-x','auto','important');
+   scroll.style.setProperty('overflow-y',boardFitMode==='manual'?'auto':'hidden','important');
+   scroll.style.setProperty('overscroll-behavior-x','contain');
+   scroll.style.setProperty('touch-action','pan-x pan-y');
+   cols.style.setProperty('zoom',String(ratio));
+   const pct=Math.round(ratio*100)+'%';
+   fitPanel.querySelector('#twinFitPercent').textContent=(n>8?`8/${n}반 ↔ · `:`${n}반 · `)+pct+' · 세로 맞춤';
  }
  // Synchronization render() replaces the board; observers re-apply protection.
  schedule();

@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function hasRole(role) { return request.auth != null &&
+    exists(/databases/$(database)/documents/roles/$(request.auth.uid)) &&
+    get(/databases/$(database)/documents/roles/$(request.auth.uid)).data.role == role; }
+  function isAdmin(){return hasRole('admin');}
+  function isViewer(){return hasRole('viewer');}
+  match /roles/{uid} { allow get: if request.auth != null && request.auth.uid == uid; allow list,create,update,delete: if false; }
+  match /rooms/main_state { allow get: if isAdmin() || isViewer(); allow list: if false; allow create,update: if isAdmin(); allow delete: if false; }
+  match /rooms/main_board { allow get: if isAdmin() || isViewer(); allow list: if false; allow create,update: if isAdmin() && request.resource.data.keys().hasOnly(['revision','updatedAt','data']) && request.resource.data.data.keys().hasOnly(['config','students']) && request.resource.data.data.students is list; allow delete: if false; }
+  match /rooms/main_screen { allow get: if isAdmin() || isViewer(); allow list: if false; allow create,update: if isAdmin() && request.resource.data.keys().hasOnly(['tab','updatedAt']) && request.resource.data.tab in ['import','assign','board','originBoard','summary','input','guide']; allow delete: if false; }
+  match /{path=**} {allow read,write: if false;}
+ }
+}

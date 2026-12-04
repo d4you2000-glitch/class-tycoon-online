@@ -1,9 +1,0 @@
-export const firebaseConfig = {
-  apiKey: "AIzaSyCUekAg0VgsGkzWouA8MYkOEJBLbaoTh_w",
-  authDomain: "classroom-e2080.firebaseapp.com",
-  projectId: "classroom-e2080",
-  storageBucket: "classroom-e2080.firebasestorage.app",
-  messagingSenderId: "129932406374",
-  appId: "1:129932406374:web:4ccada5a5952cf8a95c7a7",
-  measurementId: "G-8ECGDP80LC"
-};

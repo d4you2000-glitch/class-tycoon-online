@@ -2820,6 +2820,7 @@ function queueOnlineSave(){if(onlineReady)window.dispatchEvent(new Event('tycoon
 window.tycoonCloudAdapter={
  read:()=>JSON.parse(JSON.stringify({students:data.students,lastAssigned:data.lastAssigned,config:data.config})),
  screen:()=>tab,
+ setScreen:nextTab=>{if(!['import','assign','board','originBoard','summary','input','guide'].includes(nextTab))return;tab=nextTab;if(tab==='board')boardFocus=true;notice='';render();},
  apply:state=>{if(state){data=secureBackup(state);applyConfig();clearMoveHistory();grade=1;newClass=CLASSES[0];render()}},
  ready:()=>{onlineReady=true;onlineUnlock()},
  status:onlineStatus, lock:onlineLock, saved:markSaved,

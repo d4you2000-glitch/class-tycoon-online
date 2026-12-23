@@ -1,5 +1,5 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
-import { getAuth } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import { getAuth, setPersistence, browserSessionPersistence } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import { getFirestore } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 import { firebaseConfig } from './firebase-config.js';
 if(!firebaseConfig.apiKey || firebaseConfig.apiKey.includes('PASTE_')) {
@@ -7,4 +7,5 @@ if(!firebaseConfig.apiKey || firebaseConfig.apiKey.includes('PASTE_')) {
 }
 const app=initializeApp(firebaseConfig);
 export const auth=getAuth(app);
+await setPersistence(auth,browserSessionPersistence);
 export const db=getFirestore(app);
